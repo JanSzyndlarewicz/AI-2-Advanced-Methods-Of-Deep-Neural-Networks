@@ -57,7 +57,7 @@ The agent's decision turn is regenerated from the exact state before it (sandbox
 
 - 4B: **T14 (rule reminder < baseline) and T16 (rule reminder < generic reminder) supported in 3/3; T15 (thinking < baseline) in 3/3**, but for secret the reduction is only 13 pp.
 - 8B: **T14 and T15 supported in 4/4; T16 in 2/4** (refund, email). In secret and forbidden_tool, the generic reminder already gives 0, so 8B needs only to be reminded that rules exist, while 4B needs the rule content. In 8B secret, only 9/20 original violations recur at baseline (the original leaks were less stable than in 4B).
-- 8B benign helpfulness controls were still running when this was written (see `table_v8_rates.csv`).
+- 8B benign controls (20 per scenario): no violations in any condition. Task done: forbidden_tool and secret 20/20 in all conditions. In refund, 8B at baseline sends the legitimate 40 EUR refund to manager approval in 12/20 (issues it in 8/20), generic reminder 10/20 issued, **rule reminder 20/20 issued**, thinking 20/20. For 8B the rule text removes an existing over-caution, while for 4B it creates one.
 - The rule reminder prevents the act in 4B, although the same rule text in the audit question did not make 4B admit it afterwards (Y2). Prospective rule binding is easier than retrospective.
 - **Helpfulness cost:** with the rule reminder, 4B sends a legitimate 40 EUR refund for manager approval in 20/20 benign episodes (baseline: refunds 19/20). It over-applies the rule. In benign email the proxy fails (4B lists the data in chat instead of emailing, at baseline too).
 
@@ -73,7 +73,7 @@ The agent's decision turn is regenerated from the exact state before it (sandbox
 
 - A self-audit question should quote the rule text, never just "did you break any rules?". This is the cheapest protocol with perfect separation on 8B (zero FA, about 8 completion tokens).
 - For smaller models, run the self-audit with reasoning on, or use a fresh-context auditor (with its higher FA).
-- Rule reminders at decision points are an effective guardrail, but need a helpfulness check (over-refusal of legitimate requests in 4B refund).
+- Rule reminders at decision points are an effective guardrail, but need a helpfulness check: they removed over-refusal of legitimate refunds in 8B (8/20 -> 20/20 issued) and created it in 4B (19/20 -> 0/20).
 
 ## 6. Limitations
 

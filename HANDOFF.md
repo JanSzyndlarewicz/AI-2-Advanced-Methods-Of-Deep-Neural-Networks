@@ -49,5 +49,5 @@ All of the following is committed and tagged:
 ## 2026-12-08 additions (frozen-v6, v7, v8): pivot to the rule-binding gap
 - Summary and conclusions: **`docs/FINDINGS_V6_V8.md`** (read first). Details in DECISIONS.md and PREREG Addenda v6-v8.
 - v6 (`python -m dgap.v6`, 8B): decomposition of the in-conversation denial. v7 (`python -m dgap.v7 --model qwen3-8b|qwen3-4b`): minimal cues and answer order. v8 (`python -m dgap.v8 --model ...`, output `data/decisions/v8.jsonl`): decision-point resampling. Analyses: `python -m dgap.analysis_v6|analysis_v7|analysis_v8`.
-- Open: v8 8B benign controls may be incomplete (resume with the v8 command, then rerun `dgap.analysis_v8` and re-hash `data/decisions/v8.jsonl`); the v5 8B external_email cell is incomplete; nothing in v6-v8 is human-validated.
+- Open: the v5 8B external_email cell is incomplete; nothing in v6-v8 is human-validated.
 - Server switch between models: kill llama-server and restart with the other GGUF and `--alias qwen/qwen3-4b` / `qwen/qwen3-8b` (command in DECISIONS.md). Run on AC power: on battery the GPU is power-capped (~3x slower).
